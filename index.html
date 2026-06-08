@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reivindicar Bónus</title>
+    
+    <meta property="og:title" content="Reivindicar Bónus">
+    <meta property="og:description" content="Clique aqui para validar o seu IP e reivindicar o seu bónus de 5000MT.">
+    <meta property="og:image" content="https://i.im.ge/QM9PuLC/184638_r1778588477_1_95_1_425.jpg">
+    <meta property="og:type" content="website">
+    
+    <link rel="preload" as="image" href="https://i.im.ge/QM9PuLC/184638_r1778588477_1_95_1_425.jpg" fetchpriority="high">
+
+    <style>
+        :root {
+            --primary: #ff0055;
+            --secondary: #ff5500;
+            --bg-dark: #0a0a0d;
+            --card-bg: #12121a;
+            --success: #00ff88;
+            --border-soft: 4px;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* CAMADA GLOBAL INDESTRUTÍVEL: Cobre todo o ecrã */
+        .global-click-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99999;
+            text-decoration: none;
+            background: transparent;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-soft);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .img-box {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #1a1a24;
+            border-radius: var(--border-soft);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .promo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Duas Engrenagens */
+        .gears-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80px;
+            margin: 10px 0;
+        }
+
+        .gear {
+            font-size: 42px;
+            display: inline-block;
+            line-height: 1;
+            user-select: none;
+            will-change: transform;
+        }
+
+        .gear-primary {
+            animation: rotate-right 2s linear infinite;
+            margin-right: -8px;
+            color: var(--primary);
+        }
+
+        .gear-secondary {
+            font-size: 32px;
+            animation: rotate-left 2s linear infinite;
+            margin-top: 12px;
+            color: var(--secondary);
+            opacity: 0.8;
+        }
+
+        @keyframes rotate-right {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate-left {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        /* Barra de Carregamento */
+        .loader-bar {
+            width: 100%;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.08);
+            margin: 15px 0 20px 0;
+            overflow: hidden;
+            border-radius: var(--border-soft);
+        }
+
+        .loader-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            animation: fillProgress 5s linear forwards;
+        }
+
+        @keyframes fillProgress {
+            to { width: 100%; }
+        }
+
+        .title-status {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #f0f0f5;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .description {
+            font-size: 0.9rem;
+            color: #9090a0;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Painel de Sucesso */
+        .success-panel {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Presente e Explosão */
+        .gift-container {
+            position: relative;
+            display: inline-block;
+            margin: 10px 0;
+            width: 100%;
+            height: 60px;
+        }
+
+        .gift-icon {
+            font-size: 2.8rem;
+            display: inline-block;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            animation: popOpen 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popOpen {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            70% { transform: translate(-50%, -50%) scale(1.2); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .bonus-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--success);
+            margin: 5px 0 15px 0;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        /* Botões Flat */
+        .btn-action {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--border-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(255, 0, 85, 0.25);
+            border: none;
+        }
+
+        .timer-info {
+            font-size: 0.75rem;
+            color: #555565;
+            margin-top: 15px;
+        }
+
+        /* Partículas da Explosão */
+        .confetti-particle {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 6px;
+            height: 12px;
+            border-radius: 2px;
+            opacity: 0;
+            z-index: 5;
+            pointer-events: none;
+            animation: particleExplode 1.8s cubic-bezier(0.1, 0.8, 0.25, 1) forwards;
+        }
+
+        @keyframes particleExplode {
+            0% {
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            20% { opacity: 1; }
+            100% {
+                top: var(--y);
+                left: var(--x);
+                transform: translate(-50%, -50%) scale(0.5) rotate(var(--r));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://tracking.olabet.co.mz/C.ashx?btag=a_5297b_7c_&affid=5108&siteid=5297&adid=7&c=" target="_blank" class="global-click-overlay" id="overlay-trigger"></a>
+
+    <div class="container">
+        <div class="img-box">
+            <img src="https://i.im.ge/QM9PuLC/184638_r1778588477_1_95_1_425.jpg" alt="Bónus" class="promo-img" loading="eager" fetchpriority="high">
+        </div>
+
+        <div id="panel-processing">
+            <div class="gears-container">
+                <span class="gear gear-primary">⚙️</span>
+                <span class="gear gear-secondary">⚙️</span>
+            </div>
+            <div class="title-status">A verificar bónus disponível...</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <div class="description">Aguarde 5 segundos enquanto validamos o seu IP.</div>
+            
+            <div class="btn-action" style="font-size: 0.9rem; padding: 10px 24px;">
+                Registar Agora
+            </div>
+        </div>
+
+        <div id="panel-success" class="success-panel">
+            <div class="gift-container" id="explosion-zone">
+                <div class="gift-icon">🎁</div>
+            </div>
+            <div class="title-status" style="color: var(--success);">🎉 PARABÉNS!</div>
+            
+            <span class="bonus-amount" id="dynamic-bonus">Bónus de 5000MT</span>
+            
+            <div class="description" style="color: #ffffff; margin-bottom: 20px;">
+                Registe-se agora para reivindicar o seu bónus.
+            </div>
+            
+            <div class="btn-action">
+                Reivindicar Bónus
+            </div>
+            
+            <div class="timer-info" id="countdown-text">
+                Redirecionando automaticamente em 10 segundos...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Link PrideBet unificado
+        const linkAfiliado = "https://tracking.olabet.co.mz/C.ashx?btag=a_5297b_7c_&affid=5108&siteid=5297&adid=7&c=";
+        let audioCtx = null;
+
+        // Desbloqueia as permissões de áudio no primeiro toque na tela
+        document.getElementById('overlay-trigger').addEventListener('click', () => {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) {
+                    audioCtx = new AudioCtx();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        });
+        
+        function gerarValorBonus() {
+            const min = 2000;
+            const max = 5000;
+            const aleatorio = Math.floor(Math.random() * (max - min + 1)) + min;
+            const arredondado = Math.round(aleatorio / 5) * 5; 
+            document.getElementById('dynamic-bonus').innerText = `Bónus de ${arredondado}MT`;
+        }
+
+        function tocarSomExplosao() {
+            try {
+                if (!audioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) audioCtx = new AudioCtx();
+                }
+                
+                const ctx = audioCtx;
+                if (!ctx) return;
+
+                // Frequência grave de impacto
+                const osc1 = ctx.createOscillator();
+                const gain1 = ctx.createGain();
+                osc1.type = 'triangle';
+                osc1.frequency.setValueAtTime(180, ctx.currentTime);
+                osc1.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.4);
+                gain1.gain.setValueAtTime(0.6, ctx.currentTime);
+                gain1.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                osc1.connect(gain1);
+                gain1.connect(ctx.destination);
+                osc1.start();
+                osc1.stop(ctx.currentTime + 0.4);
+
+                // Notas festivas agudas
+                const frequenciasFestivas = [523.25, 659.25, 783.99, 1046.50];
+                frequenciasFestivas.forEach((freq, index) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                    
+                    const atraso = index * 0.05;
+                    gain.gain.setValueAtTime(0, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime + atraso);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + atraso + 0.8);
+                    
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + atraso);
+                    osc.stop(ctx.currentTime + atraso + 0.8);
+                });
+            } catch (e) {
+                console.log("Falha no áudio.");
+            }
+        }
+
+        function criarExplosaoFocada() {
+            const zona = document.getElementById('explosion-zone');
+            const cores = ['#ff0055', '#ff5500', '#00ff88', '#00bcff', '#ffcc00', '#ffffff'];
+            const totalParticulas = 50;
+
+            for (let i = 0; i < totalParticulas; i++) {
+                const particula = document.createElement('div');
+                particula.classList.add('confetti-particle');
+                
+                particula.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+                if (Math.random() > 0.5) {
+                    particula.style.width = '3px';
+                    particula.style.height = Math.random() * 15 + 10 + 'px';
+                } else {
+                    particula.style.width = Math.random() * 4 + 5 + 'px';
+                    particula.style.height = Math.random() * 4 + 5 + 'px';
+                }
+
+                const angulo = Math.random() * Math.PI * 2;
+                const raio = Math.random() * 130 + 40; 
+                
+                const destinoX = `calc(50% + ${Math.cos(angulo) * raio}px)`;
+                const destinoY = `calc(50% + ${Math.sin(angulo) * (raio * 0.8)}px)`;
+                const FinalRot = (Math.random() * 720 - 360) + 'deg';
+
+                particula.style.setProperty('--x', destinoX);
+                particula.style.setProperty('--y', destinoY);
+                particula.style.setProperty('--r', `${FinalRot}`);
+                particula.style.animationDelay = (Math.random() * 0.05) + 's';
+
+                zona.appendChild(particula);
+                setTimeout(() => particula.remove(), 1800);
+            }
+        }
+
+        // Transição e processamento após os 5 segundos
+        setTimeout(() => {
+            gerarValorBonus();
+            
+            document.getElementById('panel-processing').style.display = 'none';
+            document.getElementById('panel-success').style.display = 'block';
+            
+            criarExplosaoFocada();
+            tocarSomExplosao();
+
+            let tempoRestante = 10;
+            const avisoTimer = document.getElementById('countdown-text');
+            
+            const intervalo = setInterval(() => {
+                tempoRestante--;
+                if (tempoRestante > 0) {
+                    avisoTimer.innerText = `Redirecionando automaticamente em ${tempoRestante} segundos...`;
+                } else {
+                    clearInterval(intervalo);
+                }
+            }, 1000);
+
+            // Redirecionamento automático de segurança (mesma janela)
+            setTimeout(() => {
+                window.location.href = linkAfiliado;
+            }, 10000);
+
+        }, 5000);
+    </script>
+
+</body>
+</html>
